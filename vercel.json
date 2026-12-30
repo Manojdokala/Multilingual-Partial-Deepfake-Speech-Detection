@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/((?!examples/|assets/|favicon.svg).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/examples/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}
