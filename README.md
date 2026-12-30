@@ -28,7 +28,7 @@ This 4-2 semester research project builds and rigorously evaluates an end-to-end
 
 ---
 
-## Final Results (Phase 10C)
+## Final Results 
 
 Evaluated on the **full locked test splits** (`9,620` HQ-MPSD internal + `71,237` PartialSpoof external = **`80,857` recordings**).  
 All thresholds were fitted strictly on **HQ-MPSD validation only** — zero test-set threshold tuning. Values are **mean ± sample SD across 3 seeds (`42, 43, 44`)**.
