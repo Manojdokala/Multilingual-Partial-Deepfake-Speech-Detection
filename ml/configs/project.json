@@ -1,0 +1,30 @@
+{
+  "project": "Robust Multilingual Partial Deepfake Speech Detection with Adaptive Temporal Learning",
+  "data": {
+    "root": "Datasets",
+    "training_dataset": "HQ-MPSD",
+    "training_languages_proposed": ["English", "German", "Spanish"],
+    "internal_split": "official if suitable; otherwise speaker/source-disjoint",
+    "fallback_split_fractions": [0.8, 0.1, 0.1],
+    "external_testing_dataset": "PartialSpoof",
+    "external_test_split": "official evaluation",
+    "use_external_data_for_training_or_tuning": false,
+    "target_sample_rate": 16000,
+    "target_feature_hop_ms": 20
+  },
+  "model": {
+    "speech_encoder": "pretrained XLS-R, initially frozen",
+    "spectral_branch": "log-Mel CNN",
+    "fusion": "adaptive",
+    "temporal_context_frames_initial": [3, 9, 33],
+    "heads": ["frame", "utterance", "language_training_only"]
+  },
+  "hardware": {
+    "target_gpu": "NVIDIA RTX 3050 Laptop GPU (4 GB)",
+    "initial_batch_size": 1,
+    "mixed_precision": true,
+    "gradient_accumulation_steps_initial": 8,
+    "cache_strategy": "bounded, optional"
+  },
+  "status": "pending_dataset_audit; values are proposed rather than trained results"
+}

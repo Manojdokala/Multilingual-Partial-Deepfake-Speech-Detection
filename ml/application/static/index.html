@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111617">
+<title>Deepfake Speech Analyzer</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#analyze"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Deepfake<span class="brand-accent"> Speech</span><small>ANALYZER</small></span></a>
+    <nav aria-label="Main navigation"><button class="nav-button active" data-tab="analyze">Analyze audio</button><button class="nav-button" data-tab="evaluation">Evaluation</button><button class="nav-button" data-tab="model">Model details</button></nav>
+    <div class="connection" id="connection"><span class="status-dot"></span><span id="connection-text">Checking local model…</span></div>
+  </div>
+</header>
+<main class="container">
+  <section id="analyze" class="page active">
+    <div class="page-heading"><div><p class="eyebrow">PARTIAL SPEECH MANIPULATION DETECTION</p><h1>Analyze a recording</h1><p>Detect suspicious audio and locate the regions that triggered the model.</p></div><span class="local-label"><span class="status-dot"></span> Runs locally</span></div>
+    <div class="dashboard">
+      <div class="primary-col">
+        <section class="panel upload-panel">
+          <div class="panel-head"><h2>Audio input</h2><span class="muted small">Up to 30 s · 25 MB</span></div>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload audio file">
+            <div class="upload-icon" aria-hidden="true">↑</div>
+            <strong>Drop an audio recording here</strong>
+            <span>WAV, FLAC or MP3</span>
+            <button id="choose" class="button outline" type="button">Browse files</button>
+            <input id="file" type="file" accept=".wav,.flac,.mp3,audio/wav,audio/flac,audio/mpeg" hidden>
+          </div>
+          <div class="upload-foot"><span id="chosen-name" class="muted">No file selected</span><button id="analyze-button" class="button primary" disabled>Analyze recording <span aria-hidden="true">→</span></button></div>
+          <div class="examples"><label for="example">Try a dataset example</label><div class="example-action"><select id="example"><option value="">Loading examples…</option></select><button id="example-button" class="button secondary" disabled>Analyze example</button></div></div>
+          <div id="busy" class="busy hidden" role="status"><span class="spinner"></span><div><strong>Analyzing audio…</strong><span>Extracting XLS-R features and scoring each 20 ms frame. First run may take longer.</span></div></div>
+          <div id="error" class="error hidden" role="alert"></div>
+        </section>
+        <section class="panel timeline-panel">
+          <div class="panel-head"><div><h2>Audio timeline</h2><p class="caption">Frame-level manipulation scores · 20 ms resolution</p></div><span id="timeline-duration" class="muted small">—</span></div>
+          <div class="legend"><span><i class="swatch teal"></i>Below frame threshold</span><span><i class="swatch red"></i>Flagged region</span><span id="reference-legend" class="hidden"><i class="swatch blue"></i>Reference</span></div>
+          <div id="timeline-empty" class="empty timeline-empty"><div class="empty-wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><strong>Waveform will appear here</strong><span>Analyze a recording to see model scores and flagged timestamps.</span></div>
+          <div id="timeline-result" class="hidden">
+            <p class="result-filename" id="result-filename"></p>
+            <div class="chart-label"><span>Waveform</span><span id="cursor-label">0.00 s</span></div>
+            <canvas id="waveform" class="wave-canvas" height="156" aria-label="Audio waveform, flagged regions in red"></canvas>
+            <div class="chart-label"><span>Manipulation score</span><span id="threshold-label">Threshold —</span></div>
+            <canvas id="scorechart" class="score-canvas" height="114" aria-label="Frame scores and locked threshold"></canvas>
+            <audio id="audio" controls preload="metadata"></audio>
+            <div class="play-hint">Click the waveform or a region to seek. Highlighted intervals are model predictions.</div>
+            <div id="reference" class="reference-box hidden"></div>
+          </div>
+        </section>
+        <section class="panel regions-panel">
+          <div class="panel-head"><div><h2>Flagged regions <span id="region-count" class="count-pill">0</span></h2><p class="caption">Contiguous frames at or above the locked localization threshold.</p></div><button id="csv-button" class="button secondary quiet" disabled>Export CSV</button></div>
+          <div id="region-empty" class="empty small-empty">No analysis performed.</div>
+          <div id="region-table-wrap" class="table-wrap hidden"><table><thead><tr><th>#</th><th>Start</th><th>End</th><th>Duration</th><th>Mean score</th><th></th></tr></thead><tbody id="region-rows"></tbody></table></div>
+        </section>
+      </div>
+      <aside class="side-col">
+        <section class="panel result-panel">
+          <div class="panel-head"><h2>Analysis result</h2><span class="muted small" id="analysis-time">—</span></div>
+          <div id="decision-block" class="decision idle"><span class="decision-icon" id="decision-icon">◇</span><div><strong id="decision-title">Awaiting recording</strong><p id="decision-subtitle">No result yet</p></div></div>
+          <div class="score-heading"><span>Utterance manipulation score</span><strong id="utterance-score">—</strong></div>
+          <div class="meter"><div id="meter-value"></div><i id="meter-tick"></i></div><div class="meter-caption"><span>0</span><span id="utterance-threshold">Locked threshold —</span><span>1</span></div>
+          <div class="stat-grid"><div><span>Audio duration</span><strong id="audio-duration">—</strong></div><div><span>Flagged intervals</span><strong id="segments-count">—</strong></div><div><span>Flagged duration</span><strong id="flagged-duration">—</strong></div><div><span>Flagged proportion</span><strong id="flagged-fraction">—</strong></div></div>
+          <p id="decision-note" class="caption">Utterance and frame decisions use separate validation-locked thresholds.</p>
+          <button id="json-button" class="button secondary full" disabled>Download analysis report</button>
+        </section>
+        <section class="panel model-panel">
+          <div class="panel-head"><h2>Frozen research model</h2><span class="chip">XLS-R</span></div>
+          <div class="model-path"><span>Speech encoder + log-mel CNN</span><span class="path-arrow">↓</span><span>Adaptive fusion &amp; temporal contexts</span><span class="path-arrow">↓</span><span>Utterance and frame heads</span></div>
+          <div class="kv"><span>GPU</span><strong id="gpu">Checking…</strong></div><div class="kv"><span>Frame threshold</span><strong id="model-frame-threshold">—</strong></div><div class="kv"><span>Utterance threshold</span><strong id="model-utt-threshold">—</strong></div>
+          <button class="button secondary full go-eval" data-go="evaluation">View independent evaluation →</button>
+        </section>
+        <section class="notice"><strong>Research prototype</strong><p>Scores are not calibrated probabilities or proof of authenticity. Cross-dataset errors are possible; use the result as a screening signal, not as the sole basis for consequential decisions.</p></section>
+      </aside>
+    </div>
+  </section>
+  <section id="evaluation" class="page">
+    <div class="page-heading"><div><p class="eyebrow">HELD-OUT PERFORMANCE</p><h1>Independent evaluation</h1><p>Same trained checkpoints, no test-set tuning. The primary model was selected before testing.</p></div></div>
+    <div id="eval-panels" class="eval-panels"><div class="panel empty">Loading Phase 8 metrics…</div></div>
+    <section class="panel ablation-panel"><div class="panel-head"><div><h2>Cross-dataset ablation results</h2><p class="caption">PartialSpoof · all seven previously frozen models</p></div></div><div class="table-wrap"><table><thead><tr><th>Model</th><th>AUC ↑</th><th>EER ↓</th><th>Balanced acc. (locked) ↑</th><th>Partial F1 (locked) ↑</th><th>Partial AP ↑</th></tr></thead><tbody id="ablation-rows"></tbody></table></div></section>
+    <div class="notice evaluation-note"><strong>Interpretation</strong><p>PartialSpoof is imbalanced (about 89.7% manipulated). Accuracy is not sufficient alone. The model’s operating thresholds were set on HQ-MPSD validation and are unchanged during independent evaluation. English HQ-MPSD partial recordings lack native frame labels. HQ numeric frame codes are strongly empirically supported rather than author-confirmed.</p></div>
+  </section>
+  <section id="model" class="page">
+    <div class="page-heading"><div><p class="eyebrow">MODEL DOCUMENTATION</p><h1>Model details</h1><p>Multilingual partial deepfake speech detection with adaptive temporal learning.</p></div></div>
+    <div class="details-grid"><section class="panel details-panel"><h2>Inference pipeline</h2><ol class="pipeline"><li><strong>Audio preprocessing</strong><span>Mono speech at 16 kHz; original duration retained.</span></li><li><strong>Dual feature extraction</strong><span>Frozen XLS-R-300M embeddings + 64-bin log-mel CNN with acoustic descriptors.</span></li><li><strong>Adaptive temporal learning</strong><span>Fusion and adaptive 3, 9, 33-frame context weights.</span></li><li><strong>Dual predictions</strong><span>Utterance score and frame scores on the 20 ms grid.</span></li><li><strong>Timestamp localization</strong><span>Contiguous positive frames grouped without silent smoothing or threshold changes.</span></li></ol></section><section class="panel details-panel"><h2>Reproducibility</h2><dl class="details-dl"><dt>Model checkpoint</dt><dd id="detail-checkpoint">—</dd><dt>Encoder revision</dt><dd id="detail-revision">—</dd><dt>Locked test plan</dt><dd id="detail-plan">—</dd><dt>Training languages</dt><dd>English, German, Spanish (HQ-MPSD)</dd><dt>External evaluation</dt><dd>English PartialSpoof, 71,237 recordings</dd><dt>Operating policy</dt><dd>Fixed HQ-validation thresholds, no adaptation to test data</dd></dl><div class="notice"><strong>Limitations</strong><p>30-second input cap is a local GPU practicality choice. Audio types and conditions beyond the evaluated datasets are not validated. The application does not identify a speaker, language, synthesis system, or whether a particular person created a deepfake.</p></div></section></div>
+  </section>
+  <footer><span>Deepfake Speech Analyzer · Multilingual partial deepfake research</span><span>Local processing · No cloud upload</span></footer>
+</main>
+</body>
+</html>

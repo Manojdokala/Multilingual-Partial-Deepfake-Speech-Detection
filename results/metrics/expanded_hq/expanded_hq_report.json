@@ -1,0 +1,1337 @@
+{
+  "status": "EXPANDED_VALIDATION_COMPLETE",
+  "selection": {
+    "fingerprint": "0c9612ac12409d723d98",
+    "version": "expanded_hq_v1",
+    "model_id": "facebook/wav2vec2-xls-r-300m",
+    "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+    "seed": 42,
+    "train_size": 5400,
+    "validation_size": 1350,
+    "train_groups": {
+      "English/bonafide": 600,
+      "English/full_fake": 600,
+      "English/partial_fake": 600,
+      "German/bonafide": 600,
+      "German/full_fake": 600,
+      "German/partial_fake": 600,
+      "Spanish/bonafide": 600,
+      "Spanish/full_fake": 600,
+      "Spanish/partial_fake": 600
+    },
+    "validation_groups": {
+      "English/bonafide": 150,
+      "English/full_fake": 150,
+      "English/partial_fake": 150,
+      "German/bonafide": 150,
+      "German/full_fake": 150,
+      "German/partial_fake": 150,
+      "Spanish/bonafide": 150,
+      "Spanish/full_fake": 150,
+      "Spanish/partial_fake": 150
+    },
+    "pilot_train_retained": 1080,
+    "pilot_validation_overlap": 0,
+    "speaker_source_disjoint": true,
+    "external_test_used": false,
+    "hq_numeric_mapping_provisional": true,
+    "train_annotated_partial": 805,
+    "validation_annotated_partial": 197,
+    "cache_estimated_gib": 7.16
+  },
+  "encoder": {
+    "model_id": "facebook/wav2vec2-xls-r-300m",
+    "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+    "hidden_size": 1024,
+    "sample_rate": 16000,
+    "hop_samples": 320,
+    "receptive_field_samples": 400,
+    "fingerprint": "0c9612ac12409d723d98",
+    "count": 6750
+  },
+  "same_train_validation_ids": true,
+  "external_test_used": false,
+  "hq_internal_test_used": false,
+  "hq_numeric_mapping_provisional": true,
+  "notes": "Validation checkpoints selected by partial-frame AP. Thresholds fitted only to HQ validation; no independent test performance. Shared float16 log-mel cache used by both models.",
+  "models": {
+    "baseline": {
+      "status": "VALIDATION_COMPLETE",
+      "run": {
+        "fingerprint": "0c9612ac12409d723d98",
+        "epochs": 5,
+        "seed": 42,
+        "batch_size": 2,
+        "accumulate": 4,
+        "variant": "baseline",
+        "criterion": "maximize partial-frame average precision; ties minimize original validation task loss",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "loss_weights": {
+          "original_task": 1.0,
+          "language": 0.0,
+          "partial_balanced_bce": 0.0,
+          "partial_dice": 0.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_mean_loss": 0.8218421016661105,
+          "trained_annotated_partial_clips": 0,
+          "elapsed_seconds": 69.78,
+          "validation": {
+            "mean_batch_task_loss": 0.7957771306309022,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.8709703703703704,
+                "eer": 0.20666666666666667,
+                "eer_threshold": 0.3538746237754822,
+                "n": 1350,
+                "f1": 0.8060453400503779,
+                "accuracy": 0.7718518518518519,
+                "precision": 0.9302325581395349,
+                "recall": 0.7111111111111111,
+                "tp": 640,
+                "tn": 402,
+                "fp": 48,
+                "fn": 260
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.7760710054251804,
+                "accuracy": 0.7553669434711067,
+                "precision": 0.6833377916062453,
+                "recall": 0.897925053279659,
+                "tp": 242684,
+                "tn": 189753,
+                "fp": 112461,
+                "fn": 27588,
+                "false_positive_rate": 0.37212372689551115
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.5755826086956521,
+                "accuracy": 0.6259939748484955,
+                "precision": 0.534999722884221,
+                "recall": 0.622827770130764,
+                "tp": 28959,
+                "tn": 42522,
+                "fp": 25170,
+                "fn": 17537
+              },
+              "partial_frame_average_precision": 0.5860401857933377,
+              "all_frame_average_precision": 0.8552784762094758
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "train_mean_loss": 0.6638009544320758,
+          "trained_annotated_partial_clips": 0,
+          "elapsed_seconds": 46.29,
+          "validation": {
+            "mean_batch_task_loss": 0.8546604591114361,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.8969061728395062,
+                "eer": 0.19111111111111112,
+                "eer_threshold": 0.6018276214599609,
+                "n": 1350,
+                "f1": 0.8508722566122678,
+                "accuracy": 0.8037037037037037,
+                "precision": 0.8620296465222349,
+                "recall": 0.84,
+                "tp": 756,
+                "tn": 329,
+                "fp": 121,
+                "fn": 144
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.7717334320165294,
+                "accuracy": 0.7414085235272129,
+                "precision": 0.6615679888333139,
+                "recall": 0.9259190741179256,
+                "tp": 250250,
+                "tn": 174196,
+                "fp": 128018,
+                "fn": 20022,
+                "false_positive_rate": 0.4236004950134673
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.6009168789071544,
+                "accuracy": 0.6226310995901496,
+                "precision": 0.5276923827648465,
+                "recall": 0.697737439779766,
+                "tp": 32442,
+                "tn": 38655,
+                "fp": 29037,
+                "fn": 14054
+              },
+              "partial_frame_average_precision": 0.6204910213286036,
+              "all_frame_average_precision": 0.8793361376276069
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "train_mean_loss": 0.6059183548359713,
+          "trained_annotated_partial_clips": 0,
+          "elapsed_seconds": 44.92,
+          "validation": {
+            "mean_batch_task_loss": 0.5887420271181812,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.9364358024691359,
+                "eer": 0.1333333333333333,
+                "eer_threshold": 0.5797573328018188,
+                "n": 1350,
+                "f1": 0.8967851099830795,
+                "accuracy": 0.8644444444444445,
+                "precision": 0.9106529209621993,
+                "recall": 0.8833333333333333,
+                "tp": 795,
+                "tn": 372,
+                "fp": 78,
+                "fn": 105
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.8360991785911241,
+                "accuracy": 0.8421795467487414,
+                "precision": 0.8201732532315927,
+                "recall": 0.8526558430026048,
+                "tp": 230449,
+                "tn": 251687,
+                "fp": 50527,
+                "fn": 39823,
+                "false_positive_rate": 0.16718947500777595
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.5977555195534691,
+                "accuracy": 0.7021140575191789,
+                "precision": 0.6639346415530512,
+                "recall": 0.5435736407432897,
+                "tp": 25274,
+                "tn": 54899,
+                "fp": 12793,
+                "fn": 21222
+              },
+              "partial_frame_average_precision": 0.6673797071398099,
+              "all_frame_average_precision": 0.913495452936411
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "train_mean_loss": 0.537343728973043,
+          "trained_annotated_partial_clips": 0,
+          "elapsed_seconds": 43.66,
+          "validation": {
+            "mean_batch_task_loss": 0.5351409278409901,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.9551864197530865,
+                "eer": 0.12444444444444445,
+                "eer_threshold": 0.5488246083259583,
+                "n": 1350,
+                "f1": 0.9063032367972743,
+                "accuracy": 0.8777777777777778,
+                "precision": 0.926829268292683,
+                "recall": 0.8866666666666667,
+                "tp": 798,
+                "tn": 387,
+                "fp": 63,
+                "fn": 102
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.8425729895537887,
+                "accuracy": 0.8501098716824517,
+                "precision": 0.8356222207666499,
+                "recall": 0.8496403623016813,
+                "tp": 229634,
+                "tn": 257042,
+                "fp": 45172,
+                "fn": 40638,
+                "false_positive_rate": 0.14947024294043293
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.5761677603700026,
+                "accuracy": 0.693435387256104,
+                "precision": 0.6591500914178071,
+                "recall": 0.5117429456297315,
+                "tp": 23794,
+                "tn": 55388,
+                "fp": 12304,
+                "fn": 22702
+              },
+              "partial_frame_average_precision": 0.6574448738401525,
+              "all_frame_average_precision": 0.9194359474641178
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "train_mean_loss": 0.4875439308192775,
+          "trained_annotated_partial_clips": 0,
+          "elapsed_seconds": 44.65,
+          "validation": {
+            "mean_batch_task_loss": 0.7306406344623408,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.9537333333333334,
+                "eer": 0.12055555555555553,
+                "eer_threshold": 0.9432430863380432,
+                "n": 1350,
+                "f1": 0.8943338437978561,
+                "accuracy": 0.8466666666666667,
+                "precision": 0.8271954674220963,
+                "recall": 0.9733333333333334,
+                "tp": 876,
+                "tn": 267,
+                "fp": 183,
+                "fn": 24
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.8459144212444532,
+                "accuracy": 0.845211935313702,
+                "precision": 0.797971944466315,
+                "recall": 0.8999859400899834,
+                "tp": 243241,
+                "tn": 240631,
+                "fp": 61583,
+                "fn": 27031,
+                "false_positive_rate": 0.20377282323122026
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.6090171325518485,
+                "accuracy": 0.6962202683294216,
+                "precision": 0.6398256915498295,
+                "recall": 0.5810392291810048,
+                "tp": 27016,
+                "tn": 52484,
+                "fp": 15208,
+                "fn": 19480
+              },
+              "partial_frame_average_precision": 0.669974198663292,
+              "all_frame_average_precision": 0.9242248252642188
+            }
+          }
+        }
+      ],
+      "best_epoch": 5,
+      "selected_validation": {
+        "mean_batch_task_loss": 0.7306406344623408,
+        "at_0_5": {
+          "utterance": {
+            "roc_auc": 0.9537333333333334,
+            "eer": 0.12055555555555553,
+            "eer_threshold": 0.9432430863380432,
+            "n": 1350,
+            "f1": 0.8943338437978561,
+            "accuracy": 0.8466666666666667,
+            "precision": 0.8271954674220963,
+            "recall": 0.9733333333333334,
+            "tp": 876,
+            "tn": 267,
+            "fp": 183,
+            "fn": 24
+          },
+          "frame_all_annotated": {
+            "n": 572486,
+            "f1": 0.8459144212444532,
+            "accuracy": 0.845211935313702,
+            "precision": 0.797971944466315,
+            "recall": 0.8999859400899834,
+            "tp": 243241,
+            "tn": 240631,
+            "fp": 61583,
+            "fn": 27031,
+            "false_positive_rate": 0.20377282323122026
+          },
+          "frame_partial_only": {
+            "n": 114188,
+            "f1": 0.6090171325518485,
+            "accuracy": 0.6962202683294216,
+            "precision": 0.6398256915498295,
+            "recall": 0.5810392291810048,
+            "tp": 27016,
+            "tn": 52484,
+            "fp": 15208,
+            "fn": 19480
+          },
+          "partial_frame_average_precision": 0.669974198663292,
+          "all_frame_average_precision": 0.9242248252642188
+        },
+        "thresholds": {
+          "utterance_eer": 0.9432430863380432,
+          "partial_frame_max_f1": 0.12776140868663788
+        },
+        "threshold_note": "Frozen from expanded HQ validation only. Same-split threshold metrics are optimistic.",
+        "partial_positive_prevalence": 0.40718814586471436,
+        "partial_all_positive_f1": 0.5787259465783774,
+        "at_calibrated_thresholds": {
+          "utterance": {
+            "roc_auc": 0.9537333333333334,
+            "eer": 0.12055555555555553,
+            "eer_threshold": 0.9432430863380432,
+            "n": 1350,
+            "f1": 0.9065902578796562,
+            "accuracy": 0.8792592592592593,
+            "precision": 0.936094674556213,
+            "recall": 0.8788888888888889,
+            "tp": 791,
+            "tn": 396,
+            "fp": 54,
+            "fn": 109
+          },
+          "frame_all_annotated": {
+            "n": 572486,
+            "f1": 0.7855638713911958,
+            "accuracy": 0.7534647135475802,
+            "precision": 0.6664484029800727,
+            "recall": 0.9565252782382193,
+            "tp": 258522,
+            "tn": 172826,
+            "fp": 129388,
+            "fn": 11750,
+            "false_positive_rate": 0.4281337065787819
+          },
+          "frame_partial_only": {
+            "n": 114188,
+            "f1": 0.6433651189733536,
+            "accuracy": 0.6495428591445686,
+            "precision": 0.5492893447362814,
+            "recall": 0.7763248451479697,
+            "tp": 36096,
+            "tn": 38074,
+            "fp": 29618,
+            "fn": 10400
+          },
+          "partial_frame_average_precision": 0.669974198663292,
+          "all_frame_average_precision": 0.9242248252642188
+        },
+        "per_language_at_0_5": {
+          "English": {
+            "utterance": {
+              "roc_auc": 0.9696222222222223,
+              "eer": 0.12,
+              "eer_threshold": 0.9532750844955444,
+              "n": 450,
+              "f1": 0.9242902208201893,
+              "accuracy": 0.8933333333333333,
+              "precision": 0.8772455089820359,
+              "recall": 0.9766666666666667,
+              "tp": 293,
+              "tn": 109,
+              "fp": 41,
+              "fn": 7
+            },
+            "frame_all_annotated": {
+              "n": 106388,
+              "f1": 0.9501807989025041,
+              "accuracy": 0.9447024100462458,
+              "precision": 0.9166993464052288,
+              "recall": 0.9862007136955719,
+              "tp": 56102,
+              "tn": 44403,
+              "fp": 5098,
+              "fn": 785,
+              "false_positive_rate": 0.10298781842791055
+            },
+            "frame_partial_only": {
+              "n": 0,
+              "f1": null,
+              "accuracy": null
+            },
+            "partial_frame_average_precision": null,
+            "all_frame_average_precision": 0.9901300747802513
+          },
+          "Spanish": {
+            "utterance": {
+              "roc_auc": 0.9476,
+              "eer": 0.12,
+              "eer_threshold": 0.9669140577316284,
+              "n": 450,
+              "f1": 0.8685376661742984,
+              "accuracy": 0.8022222222222222,
+              "precision": 0.7798408488063661,
+              "recall": 0.98,
+              "tp": 294,
+              "tn": 67,
+              "fp": 83,
+              "fn": 6
+            },
+            "frame_all_annotated": {
+              "n": 234794,
+              "f1": 0.8064774058070509,
+              "accuracy": 0.7958976805199451,
+              "precision": 0.7211289169416981,
+              "recall": 0.9147406124898086,
+              "tp": 99854,
+              "tn": 87018,
+              "fp": 38615,
+              "fn": 9307,
+              "false_positive_rate": 0.3073635111793876
+            },
+            "frame_partial_only": {
+              "n": 56551,
+              "f1": 0.6392226734068119,
+              "accuracy": 0.6920655691322877,
+              "precision": 0.6051939900356988,
+              "recall": 0.6773060543530754,
+              "tp": 15427,
+              "tn": 23710,
+              "fp": 10064,
+              "fn": 7350
+            },
+            "partial_frame_average_precision": 0.6854016287447089,
+            "all_frame_average_precision": 0.8985183966052449
+          },
+          "German": {
+            "utterance": {
+              "roc_auc": 0.9477111111111111,
+              "eer": 0.1266666666666667,
+              "eer_threshold": 0.8925625681877136,
+              "n": 450,
+              "f1": 0.8919753086419753,
+              "accuracy": 0.8444444444444444,
+              "precision": 0.8304597701149425,
+              "recall": 0.9633333333333334,
+              "tp": 289,
+              "tn": 91,
+              "fp": 59,
+              "fn": 11
+            },
+            "frame_all_annotated": {
+              "n": 231304,
+              "f1": 0.8337512357972863,
+              "accuracy": 0.8495097361048664,
+              "precision": 0.8300603870476915,
+              "recall": 0.8374750537304267,
+              "tp": 87285,
+              "tn": 109210,
+              "fp": 17870,
+              "fn": 16939,
+              "false_positive_rate": 0.14062008183821215
+            },
+            "frame_partial_only": {
+              "n": 57637,
+              "f1": 0.5729753782260457,
+              "accuracy": 0.7002966844214654,
+              "precision": 0.6925835175999522,
+              "recall": 0.48859564062565874,
+              "tp": 11589,
+              "tn": 28774,
+              "fp": 5144,
+              "fn": 12130
+            },
+            "partial_frame_average_precision": 0.6714793709258158,
+            "all_frame_average_precision": 0.9098805478487428
+          }
+        },
+        "per_language_at_calibrated_thresholds": {
+          "English": {
+            "utterance": {
+              "roc_auc": 0.9696222222222223,
+              "eer": 0.12,
+              "eer_threshold": 0.9532750844955444,
+              "n": 450,
+              "f1": 0.9165247018739353,
+              "accuracy": 0.8911111111111111,
+              "precision": 0.9372822299651568,
+              "recall": 0.8966666666666666,
+              "tp": 269,
+              "tn": 132,
+              "fp": 18,
+              "fn": 31
+            },
+            "frame_all_annotated": {
+              "n": 106388,
+              "f1": 0.8869184096829036,
+              "accuracy": 0.8637064330563597,
+              "precision": 0.7970815402514754,
+              "recall": 0.9995781109919666,
+              "tp": 56863,
+              "tn": 35025,
+              "fp": 14476,
+              "fn": 24,
+              "false_positive_rate": 0.2924385365952203
+            },
+            "frame_partial_only": {
+              "n": 0,
+              "f1": null,
+              "accuracy": null
+            },
+            "partial_frame_average_precision": null,
+            "all_frame_average_precision": 0.9901300747802513
+          },
+          "Spanish": {
+            "utterance": {
+              "roc_auc": 0.9476,
+              "eer": 0.12,
+              "eer_threshold": 0.9669140577316284,
+              "n": 450,
+              "f1": 0.903010033444816,
+              "accuracy": 0.8711111111111111,
+              "precision": 0.9060402684563759,
+              "recall": 0.9,
+              "tp": 270,
+              "tn": 122,
+              "fp": 28,
+              "fn": 30
+            },
+            "frame_all_annotated": {
+              "n": 234794,
+              "f1": 0.7397442390478602,
+              "accuracy": 0.684838624496367,
+              "precision": 0.6003699326928017,
+              "recall": 0.9633935196636161,
+              "tp": 105165,
+              "tn": 55631,
+              "fp": 70002,
+              "fn": 3996,
+              "false_positive_rate": 0.5571943677218565
+            },
+            "frame_partial_only": {
+              "n": 56551,
+              "f1": 0.6425182543154211,
+              "accuracy": 0.624268359533872,
+              "precision": 0.5208532227707918,
+              "recall": 0.838345699609255,
+              "tp": 19095,
+              "tn": 16208,
+              "fp": 17566,
+              "fn": 3682
+            },
+            "partial_frame_average_precision": 0.6854016287447089,
+            "all_frame_average_precision": 0.8985183966052449
+          },
+          "German": {
+            "utterance": {
+              "roc_auc": 0.9477111111111111,
+              "eer": 0.1266666666666667,
+              "eer_threshold": 0.8925625681877136,
+              "n": 450,
+              "f1": 0.9,
+              "accuracy": 0.8755555555555555,
+              "precision": 0.9692307692307692,
+              "recall": 0.84,
+              "tp": 252,
+              "tn": 142,
+              "fp": 8,
+              "fn": 48
+            },
+            "frame_all_annotated": {
+              "n": 231304,
+              "f1": 0.7856921849300569,
+              "accuracy": 0.7724207104070833,
+              "precision": 0.6823993663545586,
+              "recall": 0.9258328216149831,
+              "tp": 96494,
+              "tn": 82170,
+              "fp": 44910,
+              "fn": 7730,
+              "false_positive_rate": 0.35339943342776203
+            },
+            "frame_partial_only": {
+              "n": 57637,
+              "f1": 0.6443189570226635,
+              "accuracy": 0.6743411350347867,
+              "precision": 0.5851719271675903,
+              "recall": 0.716767148699355,
+              "tp": 17001,
+              "tn": 21866,
+              "fp": 12052,
+              "fn": 6718
+            },
+            "partial_frame_average_precision": 0.6714793709258158,
+            "all_frame_average_precision": 0.9098805478487428
+          }
+        },
+        "utterance_per_category_at_0_5": {
+          "full_fake": {
+            "n": 450,
+            "f1": 0.9988876529477196,
+            "accuracy": 0.9977777777777778,
+            "precision": 1.0,
+            "recall": 0.9977777777777778,
+            "tp": 449,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "partial_fake": {
+            "n": 450,
+            "f1": 0.9737742303306728,
+            "accuracy": 0.9488888888888889,
+            "precision": 1.0,
+            "recall": 0.9488888888888889,
+            "tp": 427,
+            "tn": 0,
+            "fp": 0,
+            "fn": 23
+          },
+          "bonafide": {
+            "n": 450,
+            "f1": 0.0,
+            "accuracy": 0.5933333333333334,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0,
+            "tn": 267,
+            "fp": 183,
+            "fn": 0
+          }
+        }
+      },
+      "elapsed_this_run_seconds": 254.2
+    },
+    "refined": {
+      "status": "VALIDATION_COMPLETE",
+      "run": {
+        "fingerprint": "0c9612ac12409d723d98",
+        "epochs": 5,
+        "seed": 42,
+        "batch_size": 2,
+        "accumulate": 4,
+        "variant": "refined",
+        "criterion": "maximize partial-frame average precision; ties minimize original validation task loss",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "loss_weights": {
+          "original_task": 1.0,
+          "language": 0.1,
+          "partial_balanced_bce": 0.75,
+          "partial_dice": 0.4
+        }
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_mean_loss": 0.9988823478199818,
+          "trained_annotated_partial_clips": 805,
+          "elapsed_seconds": 105.34,
+          "validation": {
+            "mean_batch_task_loss": 0.5290132683253399,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.963527160493827,
+                "eer": 0.09999999999999999,
+                "eer_threshold": 0.6034645438194275,
+                "n": 1350,
+                "f1": 0.9279031370390755,
+                "accuracy": 0.902962962962963,
+                "precision": 0.9193020719738277,
+                "recall": 0.9366666666666666,
+                "tp": 843,
+                "tn": 376,
+                "fp": 74,
+                "fn": 57
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.8620948127374862,
+                "accuracy": 0.8608472521598781,
+                "precision": 0.8100412175944149,
+                "recall": 0.9212978036940563,
+                "tp": 249001,
+                "tn": 243822,
+                "fp": 58392,
+                "fn": 21271,
+                "false_positive_rate": 0.19321408008894358
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.641848056751349,
+                "accuracy": 0.6896171226398571,
+                "precision": 0.6053524455796576,
+                "recall": 0.6830264969029594,
+                "tp": 31758,
+                "tn": 46988,
+                "fp": 20704,
+                "fn": 14738
+              },
+              "partial_frame_average_precision": 0.6611261719115629,
+              "all_frame_average_precision": 0.9361890251111403
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "train_mean_loss": 0.6325336819142103,
+          "trained_annotated_partial_clips": 805,
+          "elapsed_seconds": 84.34,
+          "validation": {
+            "mean_batch_task_loss": 0.5124350135879487,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.9927283950617284,
+                "eer": 0.044444444444444425,
+                "eer_threshold": 0.9671630263328552,
+                "n": 1350,
+                "f1": 0.9516728624535316,
+                "accuracy": 0.9325925925925926,
+                "precision": 0.9114954221770092,
+                "recall": 0.9955555555555555,
+                "tp": 896,
+                "tn": 363,
+                "fp": 87,
+                "fn": 4
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.8729426533296138,
+                "accuracy": 0.8663408362824593,
+                "precision": 0.7918333534160742,
+                "recall": 0.9725646755860763,
+                "tp": 262857,
+                "tn": 233111,
+                "fp": 69103,
+                "fn": 7415,
+                "false_positive_rate": 0.22865585313718093
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.7339074452635765,
+                "accuracy": 0.7480733527165727,
+                "precision": 0.6438738577897521,
+                "recall": 0.8532131796283551,
+                "tp": 39671,
+                "tn": 45750,
+                "fp": 21942,
+                "fn": 6825
+              },
+              "partial_frame_average_precision": 0.7809660940196539,
+              "all_frame_average_precision": 0.9658322045732016
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "train_mean_loss": 0.4755329985005988,
+          "trained_annotated_partial_clips": 805,
+          "elapsed_seconds": 84.28,
+          "validation": {
+            "mean_batch_task_loss": 0.4209467131422867,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.9959283950617285,
+                "eer": 0.02888888888888887,
+                "eer_threshold": 0.9388007521629333,
+                "n": 1350,
+                "f1": 0.9654427645788337,
+                "accuracy": 0.9525925925925925,
+                "precision": 0.9390756302521008,
+                "recall": 0.9933333333333333,
+                "tp": 894,
+                "tn": 392,
+                "fp": 58,
+                "fn": 6
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.8734112493278838,
+                "accuracy": 0.865935586197741,
+                "precision": 0.7879603121224206,
+                "recall": 0.9796501302391665,
+                "tp": 264772,
+                "tn": 230964,
+                "fp": 71250,
+                "fn": 5500,
+                "false_positive_rate": 0.23576009053187477
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.7368768334982925,
+                "accuracy": 0.7415752968788314,
+                "precision": 0.6293695642240263,
+                "recall": 0.8886785960082588,
+                "tp": 41320,
+                "tn": 43359,
+                "fp": 24333,
+                "fn": 5176
+              },
+              "partial_frame_average_precision": 0.790799799185374,
+              "all_frame_average_precision": 0.9724782200835614
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "train_mean_loss": 0.4254590027613772,
+          "trained_annotated_partial_clips": 805,
+          "elapsed_seconds": 83.0,
+          "validation": {
+            "mean_batch_task_loss": 0.2359444230613816,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.9976222222222222,
+                "eer": 0.02444444444444447,
+                "eer_threshold": 0.2278127372264862,
+                "n": 1350,
+                "f1": 0.9780775716694773,
+                "accuracy": 0.9711111111111111,
+                "precision": 0.9897610921501706,
+                "recall": 0.9666666666666667,
+                "tp": 870,
+                "tn": 441,
+                "fp": 9,
+                "fn": 30
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.927132207927207,
+                "accuracy": 0.928490827723298,
+                "precision": 0.8933148110036359,
+                "recall": 0.9636107328913095,
+                "tp": 260437,
+                "tn": 271111,
+                "fp": 31103,
+                "fn": 9835,
+                "false_positive_rate": 0.10291713818684774
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.7751283560281673,
+                "accuracy": 0.8059165586576523,
+                "precision": 0.7337200814476161,
+                "recall": 0.8214900206469373,
+                "tp": 38196,
+                "tn": 53830,
+                "fp": 13862,
+                "fn": 8300
+              },
+              "partial_frame_average_precision": 0.8105171374099396,
+              "all_frame_average_precision": 0.9791529228831443
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "train_mean_loss": 0.4076580043302642,
+          "trained_annotated_partial_clips": 805,
+          "elapsed_seconds": 83.77,
+          "validation": {
+            "mean_batch_task_loss": 0.2813052382327711,
+            "at_0_5": {
+              "utterance": {
+                "roc_auc": 0.9971506172839507,
+                "eer": 0.01777777777777778,
+                "eer_threshold": 0.9906237721443176,
+                "n": 1350,
+                "f1": 0.9750271444082519,
+                "accuracy": 0.965925925925926,
+                "precision": 0.9532908704883227,
+                "recall": 0.9977777777777778,
+                "tp": 898,
+                "tn": 406,
+                "fp": 44,
+                "fn": 2
+              },
+              "frame_all_annotated": {
+                "n": 572486,
+                "f1": 0.9339949838767467,
+                "accuracy": 0.9356420943044895,
+                "precision": 0.9053582840154483,
+                "recall": 0.964502427184466,
+                "tp": 260678,
+                "tn": 274964,
+                "fp": 27250,
+                "fn": 9594,
+                "false_positive_rate": 0.0901678942735942
+              },
+              "frame_partial_only": {
+                "n": 114188,
+                "f1": 0.7795660017735014,
+                "accuracy": 0.8106018145514415,
+                "precision": 0.7409086505860699,
+                "recall": 0.8224793530626291,
+                "tp": 38242,
+                "tn": 54319,
+                "fp": 13373,
+                "fn": 8254
+              },
+              "partial_frame_average_precision": 0.8169755615615067,
+              "all_frame_average_precision": 0.9813993806735825
+            }
+          }
+        }
+      ],
+      "best_epoch": 5,
+      "selected_validation": {
+        "mean_batch_task_loss": 0.2813052382327711,
+        "at_0_5": {
+          "utterance": {
+            "roc_auc": 0.9971506172839507,
+            "eer": 0.01777777777777778,
+            "eer_threshold": 0.9906237721443176,
+            "n": 1350,
+            "f1": 0.9750271444082519,
+            "accuracy": 0.965925925925926,
+            "precision": 0.9532908704883227,
+            "recall": 0.9977777777777778,
+            "tp": 898,
+            "tn": 406,
+            "fp": 44,
+            "fn": 2
+          },
+          "frame_all_annotated": {
+            "n": 572486,
+            "f1": 0.9339949838767467,
+            "accuracy": 0.9356420943044895,
+            "precision": 0.9053582840154483,
+            "recall": 0.964502427184466,
+            "tp": 260678,
+            "tn": 274964,
+            "fp": 27250,
+            "fn": 9594,
+            "false_positive_rate": 0.0901678942735942
+          },
+          "frame_partial_only": {
+            "n": 114188,
+            "f1": 0.7795660017735014,
+            "accuracy": 0.8106018145514415,
+            "precision": 0.7409086505860699,
+            "recall": 0.8224793530626291,
+            "tp": 38242,
+            "tn": 54319,
+            "fp": 13373,
+            "fn": 8254
+          },
+          "partial_frame_average_precision": 0.8169755615615067,
+          "all_frame_average_precision": 0.9813993806735825
+        },
+        "thresholds": {
+          "utterance_eer": 0.9906237721443176,
+          "partial_frame_max_f1": 0.4873531460762024
+        },
+        "threshold_note": "Frozen from expanded HQ validation only. Same-split threshold metrics are optimistic.",
+        "partial_positive_prevalence": 0.40718814586471436,
+        "partial_all_positive_f1": 0.5787259465783774,
+        "at_calibrated_thresholds": {
+          "utterance": {
+            "roc_auc": 0.9971506172839507,
+            "eer": 0.01777777777777778,
+            "eer_threshold": 0.9906237721443176,
+            "n": 1350,
+            "f1": 0.9866071428571429,
+            "accuracy": 0.9822222222222222,
+            "precision": 0.9910313901345291,
+            "recall": 0.9822222222222222,
+            "tp": 884,
+            "tn": 442,
+            "fp": 8,
+            "fn": 16
+          },
+          "frame_all_annotated": {
+            "n": 572486,
+            "f1": 0.9333669628930008,
+            "accuracy": 0.9349329066562326,
+            "precision": 0.9034873251142818,
+            "recall": 0.9652905221406582,
+            "tp": 260891,
+            "tn": 274345,
+            "fp": 27869,
+            "fn": 9381,
+            "false_positive_rate": 0.0922161117618641
+          },
+          "frame_partial_only": {
+            "n": 114188,
+            "f1": 0.7797980618816407,
+            "accuracy": 0.8101551826811925,
+            "precision": 0.7388642925890279,
+            "recall": 0.8255333792154164,
+            "tp": 38384,
+            "tn": 54126,
+            "fp": 13566,
+            "fn": 8112
+          },
+          "partial_frame_average_precision": 0.8169755615615067,
+          "all_frame_average_precision": 0.9813993806735825
+        },
+        "per_language_at_0_5": {
+          "English": {
+            "utterance": {
+              "roc_auc": 0.9993777777777777,
+              "eer": 0.02000000000000001,
+              "eer_threshold": 0.9877113699913025,
+              "n": 450,
+              "f1": 0.9803921568627451,
+              "accuracy": 0.9733333333333334,
+              "precision": 0.9615384615384616,
+              "recall": 1.0,
+              "tp": 300,
+              "tn": 138,
+              "fp": 12,
+              "fn": 0
+            },
+            "frame_all_annotated": {
+              "n": 106388,
+              "f1": 0.9686619476324652,
+              "accuracy": 0.9657104184682483,
+              "precision": 0.947228709195074,
+              "recall": 0.991087594705293,
+              "tp": 56380,
+              "tn": 46360,
+              "fp": 3141,
+              "fn": 507,
+              "false_positive_rate": 0.06345326357043292
+            },
+            "frame_partial_only": {
+              "n": 0,
+              "f1": null,
+              "accuracy": null
+            },
+            "partial_frame_average_precision": null,
+            "all_frame_average_precision": 0.998086049293445
+          },
+          "Spanish": {
+            "utterance": {
+              "roc_auc": 0.9940111111111111,
+              "eer": 0.026666666666666644,
+              "eer_threshold": 0.9959298968315125,
+              "n": 450,
+              "f1": 0.9614147909967846,
+              "accuracy": 0.9466666666666667,
+              "precision": 0.9285714285714286,
+              "recall": 0.9966666666666667,
+              "tp": 299,
+              "tn": 127,
+              "fp": 23,
+              "fn": 1
+            },
+            "frame_all_annotated": {
+              "n": 234794,
+              "f1": 0.9117552530771436,
+              "accuracy": 0.9134645689412847,
+              "precision": 0.8668621216500805,
+              "recall": 0.9615522027097589,
+              "tp": 104964,
+              "tn": 109512,
+              "fp": 16121,
+              "fn": 4197,
+              "false_positive_rate": 0.1283181966521535
+            },
+            "frame_partial_only": {
+              "n": 56551,
+              "f1": 0.7765668123854228,
+              "accuracy": 0.8038761471945677,
+              "precision": 0.7175191720646266,
+              "recall": 0.8462045045440576,
+              "tp": 19274,
+              "tn": 26186,
+              "fp": 7588,
+              "fn": 3503
+            },
+            "partial_frame_average_precision": 0.8131650391798945,
+            "all_frame_average_precision": 0.9713680709337613
+          },
+          "German": {
+            "utterance": {
+              "roc_auc": 0.9992666666666666,
+              "eer": 0.013333333333333322,
+              "eer_threshold": 0.9834704995155334,
+              "n": 450,
+              "f1": 0.9835526315789473,
+              "accuracy": 0.9777777777777777,
+              "precision": 0.9707792207792207,
+              "recall": 0.9966666666666667,
+              "tp": 299,
+              "tn": 141,
+              "fp": 9,
+              "fn": 1
+            },
+            "frame_all_annotated": {
+              "n": 231304,
+              "f1": 0.9391243512049389,
+              "accuracy": 0.9443243523674472,
+              "precision": 0.9255697806600697,
+              "recall": 0.9530818237642001,
+              "tp": 99334,
+              "tn": 119092,
+              "fp": 7988,
+              "fn": 4890,
+              "false_positive_rate": 0.0628580421781555
+            },
+            "frame_partial_only": {
+              "n": 57637,
+              "f1": 0.7826373989107114,
+              "accuracy": 0.8172007564585249,
+              "precision": 0.7662909546317618,
+              "recall": 0.7996964458872634,
+              "tp": 18968,
+              "tn": 28133,
+              "fp": 5785,
+              "fn": 4751
+            },
+            "partial_frame_average_precision": 0.8301924651185457,
+            "all_frame_average_precision": 0.9824333873356372
+          }
+        },
+        "per_language_at_calibrated_thresholds": {
+          "English": {
+            "utterance": {
+              "roc_auc": 0.9993777777777777,
+              "eer": 0.02000000000000001,
+              "eer_threshold": 0.9877113699913025,
+              "n": 450,
+              "f1": 0.9865319865319865,
+              "accuracy": 0.9822222222222222,
+              "precision": 0.9965986394557823,
+              "recall": 0.9766666666666667,
+              "tp": 293,
+              "tn": 149,
+              "fp": 1,
+              "fn": 7
+            },
+            "frame_all_annotated": {
+              "n": 106388,
+              "f1": 0.9679179715989532,
+              "accuracy": 0.9648550588412227,
+              "precision": 0.9454390023131851,
+              "recall": 0.9914919050046583,
+              "tp": 56403,
+              "tn": 46246,
+              "fp": 3255,
+              "fn": 484,
+              "false_positive_rate": 0.06575624734853841
+            },
+            "frame_partial_only": {
+              "n": 0,
+              "f1": null,
+              "accuracy": null
+            },
+            "partial_frame_average_precision": null,
+            "all_frame_average_precision": 0.998086049293445
+          },
+          "Spanish": {
+            "utterance": {
+              "roc_auc": 0.9940111111111111,
+              "eer": 0.026666666666666644,
+              "eer_threshold": 0.9959298968315125,
+              "n": 450,
+              "f1": 0.9817578772802653,
+              "accuracy": 0.9755555555555555,
+              "precision": 0.976897689768977,
+              "recall": 0.9866666666666667,
+              "tp": 296,
+              "tn": 143,
+              "fp": 7,
+              "fn": 4
+            },
+            "frame_all_annotated": {
+              "n": 234794,
+              "f1": 0.9110348983918731,
+              "accuracy": 0.9126084993654011,
+              "precision": 0.8648419492920645,
+              "recall": 0.9624407984536602,
+              "tp": 105061,
+              "tn": 109214,
+              "fp": 16419,
+              "fn": 4100,
+              "false_positive_rate": 0.13069018490364792
+            },
+            "frame_partial_only": {
+              "n": 56551,
+              "f1": 0.7762806482057872,
+              "accuracy": 0.8029919895315732,
+              "precision": 0.715306046924728,
+              "recall": 0.8486192211441367,
+              "tp": 19329,
+              "tn": 26081,
+              "fp": 7693,
+              "fn": 3448
+            },
+            "partial_frame_average_precision": 0.8131650391798945,
+            "all_frame_average_precision": 0.9713680709337613
+          },
+          "German": {
+            "utterance": {
+              "roc_auc": 0.9992666666666666,
+              "eer": 0.013333333333333322,
+              "eer_threshold": 0.9834704995155334,
+              "n": 450,
+              "f1": 0.9915966386554622,
+              "accuracy": 0.9888888888888889,
+              "precision": 1.0,
+              "recall": 0.9833333333333333,
+              "tp": 295,
+              "tn": 150,
+              "fp": 0,
+              "fn": 5
+            },
+            "frame_all_annotated": {
+              "n": 231304,
+              "f1": 0.9386724318608801,
+              "accuracy": 0.9438314944834504,
+              "precision": 0.9238538588764379,
+              "recall": 0.9539741326373964,
+              "tp": 99427,
+              "tn": 118885,
+              "fp": 8195,
+              "fn": 4797,
+              "false_positive_rate": 0.06448693736229147
+            },
+            "frame_partial_only": {
+              "n": 57637,
+              "f1": 0.7833987707361194,
+              "accuracy": 0.8171834064923573,
+              "precision": 0.7644014762516046,
+              "recall": 0.8033643914161642,
+              "tp": 19055,
+              "tn": 28045,
+              "fp": 5873,
+              "fn": 4664
+            },
+            "partial_frame_average_precision": 0.8301924651185457,
+            "all_frame_average_precision": 0.9824333873356372
+          }
+        },
+        "utterance_per_category_at_0_5": {
+          "full_fake": {
+            "n": 450,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 450,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "partial_fake": {
+            "n": 450,
+            "f1": 0.9977728285077951,
+            "accuracy": 0.9955555555555555,
+            "precision": 1.0,
+            "recall": 0.9955555555555555,
+            "tp": 448,
+            "tn": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "bonafide": {
+            "n": 450,
+            "f1": 0.0,
+            "accuracy": 0.9022222222222223,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0,
+            "tn": 406,
+            "fp": 44,
+            "fn": 0
+          }
+        }
+      },
+      "elapsed_this_run_seconds": 451.82
+    }
+  }
+}

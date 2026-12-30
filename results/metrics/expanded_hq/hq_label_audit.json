@@ -1,0 +1,95 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "training_manifest_only": true,
+  "hq_mapping_in_use": {
+    "0": "bonafide",
+    "1": "fake",
+    "-1": "masked (native 2 or other unknown)"
+  },
+  "note": "Metadata excerpts and correlation are supporting evidence, not definitive numeric-code verification. Signal alignment, synthesis and noise can affect correlation. Do not automatically invert labels.",
+  "archive_documentation": {
+    "English": [],
+    "German": [],
+    "Spanish": []
+  },
+  "paired_waveform_evidence": {
+    "German": {
+      "pairs": 4,
+      "median_pair_difference_0_minus_1": 0.05912918513251269,
+      "pairs_label0_more_correlated": 4,
+      "details": [
+        {
+          "partial_id": "German:German/Partial_Fake_Clean/9565_10506_000358_p.flac",
+          "bonafide_id": "German:German/Bonafide/9565_10506_000358.flac",
+          "median_corr_manifest_label_0": 0.10485491745792483,
+          "median_corr_manifest_label_1": 0.002557214379127505,
+          "n_blocks_0": 218,
+          "n_blocks_1": 139
+        },
+        {
+          "partial_id": "German:German/Partial_Fake_Clean/5764_6882_000049_p.flac",
+          "bonafide_id": "German:German/Bonafide/5764_6882_000049.flac",
+          "median_corr_manifest_label_0": 0.9999999999999999,
+          "median_corr_manifest_label_1": 0.0015481462473990542,
+          "n_blocks_0": 170,
+          "n_blocks_1": 202
+        },
+        {
+          "partial_id": "German:German/Partial_Fake_Clean/2497_1614_000023_p.flac",
+          "bonafide_id": "German:German/Bonafide/2497_1614_000023.flac",
+          "median_corr_manifest_label_0": 0.00339589162613888,
+          "median_corr_manifest_label_1": 0.0027033919878632186,
+          "n_blocks_0": 264,
+          "n_blocks_1": 162
+        },
+        {
+          "partial_id": "German:German/Partial_Fake_Clean/1474_723_000091_p.flac",
+          "bonafide_id": "German:German/Bonafide/1474_723_000091.flac",
+          "median_corr_manifest_label_0": 0.013913039251793248,
+          "median_corr_manifest_label_1": -0.0020476279344348062,
+          "n_blocks_0": 182,
+          "n_blocks_1": 163
+        }
+      ]
+    },
+    "Spanish": {
+      "pairs": 4,
+      "median_pair_difference_0_minus_1": 0.038485673256124446,
+      "pairs_label0_more_correlated": 2,
+      "details": [
+        {
+          "partial_id": "Spanish:Spanish/Partial_Fake_Clean/2675_1378_000239_p.flac",
+          "bonafide_id": "Spanish:Spanish/Bonafide/2675_1378_000239.flac",
+          "median_corr_manifest_label_0": -0.023371100569391418,
+          "median_corr_manifest_label_1": 0.020150634141450345,
+          "n_blocks_0": 188,
+          "n_blocks_1": 146
+        },
+        {
+          "partial_id": "Spanish:Spanish/Partial_Fake_Clean/12341_12700_000035_p.flac",
+          "bonafide_id": "Spanish:Spanish/Bonafide/12341_12700_000035.flac",
+          "median_corr_manifest_label_0": 0.08381992901712217,
+          "median_corr_manifest_label_1": 0.0013547830725355225,
+          "n_blocks_0": 179,
+          "n_blocks_1": 142
+        },
+        {
+          "partial_id": "Spanish:Spanish/Partial_Fake_Clean/13697_11991_000091_p.flac",
+          "bonafide_id": "Spanish:Spanish/Bonafide/13697_11991_000091.flac",
+          "median_corr_manifest_label_0": 0.00371349079751115,
+          "median_corr_manifest_label_1": 0.009207290229848902,
+          "n_blocks_0": 305,
+          "n_blocks_1": 144
+        },
+        {
+          "partial_id": "Spanish:Spanish/Partial_Fake_Noisy/8060_7405_000016_pn.flac",
+          "bonafide_id": "Spanish:Spanish/Bonafide/8060_7405_000016.flac",
+          "median_corr_manifest_label_0": 0.1694830883777115,
+          "median_corr_manifest_label_1": 0.006063288445607316,
+          "n_blocks_0": 325,
+          "n_blocks_1": 140
+        }
+      ]
+    }
+  }
+}

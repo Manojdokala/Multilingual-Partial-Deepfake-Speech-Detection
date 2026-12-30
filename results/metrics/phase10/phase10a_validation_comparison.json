@@ -1,0 +1,168 @@
+{
+  "status": "PHASE10A_VALIDATION_COMPLETE",
+  "selection": {
+    "fingerprint": "0c9612ac12409d723d98",
+    "version": "expanded_hq_v1",
+    "model_id": "facebook/wav2vec2-xls-r-300m",
+    "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+    "seed": 42,
+    "train_size": 5400,
+    "validation_size": 1350,
+    "train_groups": {
+      "English/bonafide": 600,
+      "English/full_fake": 600,
+      "English/partial_fake": 600,
+      "German/bonafide": 600,
+      "German/full_fake": 600,
+      "German/partial_fake": 600,
+      "Spanish/bonafide": 600,
+      "Spanish/full_fake": 600,
+      "Spanish/partial_fake": 600
+    },
+    "validation_groups": {
+      "English/bonafide": 150,
+      "English/full_fake": 150,
+      "English/partial_fake": 150,
+      "German/bonafide": 150,
+      "German/full_fake": 150,
+      "German/partial_fake": 150,
+      "Spanish/bonafide": 150,
+      "Spanish/full_fake": 150,
+      "Spanish/partial_fake": 150
+    },
+    "pilot_train_retained": 1080,
+    "pilot_validation_overlap": 0,
+    "speaker_source_disjoint": true,
+    "external_test_used": false,
+    "hq_numeric_mapping_provisional": true,
+    "train_annotated_partial": 805,
+    "validation_annotated_partial": 197,
+    "cache_estimated_gib": 7.16
+  },
+  "encoder": {
+    "model_id": "facebook/wav2vec2-xls-r-300m",
+    "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+    "hidden_size": 1024,
+    "sample_rate": 16000,
+    "hop_samples": 320,
+    "receptive_field_samples": 400,
+    "fingerprint": "0c9612ac12409d723d98",
+    "count": 6750
+  },
+  "run": {
+    "epochs": 5,
+    "seed": 42,
+    "batch_size": 2,
+    "accumulate": 4,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "variant": "ssl_only_seed42",
+    "version": "ssl_only_control_v1",
+    "fingerprint": "0c9612ac12409d723d98",
+    "criterion": "maximize partial-frame average precision; ties minimize original validation task loss",
+    "description": "Frozen XLS-R embeddings only, retaining the identical adaptive temporal blocks, utterance/frame/language heads, and multitask loss. No log-Mel or acoustic descriptors enter the network.",
+    "loss_weights": {
+      "original_task": 1.0,
+      "language": 0.1,
+      "partial_balanced_bce": 0.75,
+      "partial_dice": 0.4
+    },
+    "original_plan": "64ea273576d72226d53fdcda",
+    "original_checkpoint_hashes": {
+      "baseline": {
+        "sha256": "7876fd5282e2c4b7a4251d025cdee43cb4f176ac1d0a5da3f7849ddade8ea81a",
+        "path": "checkpoints/expanded_hq/baseline/best.pt",
+        "epoch": 5
+      },
+      "complete_refined": {
+        "sha256": "1caf77cf0631eedb6eec67e134df24e0a0530040b57a49025ade2d215a49b449",
+        "path": "checkpoints/expanded_hq/refined/best.pt",
+        "epoch": 5
+      }
+    },
+    "source_sha256": {
+      "protocol.py": "ea60cbbad8e52551905b36cca0cfa6a142af16c0cb544f12049dfa0c37cb374a",
+      "model.py": "ce687410b17135e7fb649741115fdfc0c878ab3f969a26f3d96aa659d12128ae",
+      "train.py": "a4c8269f825042c1a88071ce9ebbcb04bd09e225c6e083d6a775e2ebed71c59b",
+      "models\\adaptive_hybrid.py": "3eaa45f1048e2acfc31379ef08c928865c94239d0d1ea64d47f8362b0f007316",
+      "training\\train_expanded.py": "0b1cd72120adea25c84c732a2bca5b1f01c0f19ad03d471d2d682b9a4aa95a1f",
+      "training\\expanded_eval.py": "78061a867b4fcf0634936d48a213cec785752accbcf818e59ef7dcb716e34029",
+      "training\\hybrid_data.py": "45d25376ec4779424d52b787db7bfc1e8a10fea2d3d348b663303be5727a4477",
+      "training\\expanded_selection.py": "b385f99759752ee650bc3ca95c1e7651640de697a98983455fca5de20e616f60",
+      "training\\localization_loss.py": "94e76e338416a90d1ecc0ae3cb493b32cbfd32f58068dcc6d25b239e7106148d",
+      "training\\metrics.py": "2251951ca0ef0ea8c4583441c6a0264beb80f513f5fc67ba8b44f5d8e3897eef",
+      "training\\localization_metrics.py": "40b27291f91c4ead4fa113c91db39dccf688c5c8ddd07639dae21179b5c54ccf",
+      "training\\train_ablation.py": "aa79d65cd60810d2c383b8a5b4d5c633aba120636e44dea3ed6ef95230e3eb90",
+      "training\\hybrid_selection.py": "7bfdbb4d3895d27a717e5088d2fdf751adfcd15d885c5978002dbb47b71d6dc9",
+      "preprocessing\\frame_alignment.py": "19c34232c9b42decb3da9d963058666cf185022a6f77459cd078b1b638c77c01"
+    },
+    "environment": {
+      "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "numpy": "2.5.5",
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    },
+    "selection_data_only": "HQ-MPSD train/validation"
+  },
+  "same_train_validation_ids": true,
+  "hq_internal_test_used": false,
+  "partialspoof_test_used": false,
+  "existing_phase8_results_already_seen": true,
+  "note": "Source validation comparisons only; thresholds are validation-derived, hence calibration metrics on the same split are optimistic. No new test scores. HQ labels are provisional.",
+  "models": {
+    "logmel_baseline": {
+      "best_epoch": 5,
+      "utterance_auc": 0.9537333333333334,
+      "utterance_eer": 0.12055555555555553,
+      "utterance_accuracy_0_5": 0.8466666666666667,
+      "utterance_f1_0_5": 0.8943338437978561,
+      "all_frame_f1_0_5": 0.8459144212444532,
+      "partial_frame_f1_0_5": 0.6090171325518485,
+      "partial_frame_ap": 0.669974198663292,
+      "calibrated_partial_frame_f1": 0.6433651189733536,
+      "calibrated_utterance_accuracy": 0.8792592592592593,
+      "calibrated_genuine_frame_fpr": 0.4281337065787819,
+      "thresholds": {
+        "utterance_eer": 0.9432430863380432,
+        "partial_frame_max_f1": 0.12776140868663788
+      }
+    },
+    "complete_refined": {
+      "best_epoch": 5,
+      "utterance_auc": 0.9971506172839507,
+      "utterance_eer": 0.01777777777777778,
+      "utterance_accuracy_0_5": 0.965925925925926,
+      "utterance_f1_0_5": 0.9750271444082519,
+      "all_frame_f1_0_5": 0.9339949838767467,
+      "partial_frame_f1_0_5": 0.7795660017735014,
+      "partial_frame_ap": 0.8169755615615067,
+      "calibrated_partial_frame_f1": 0.7797980618816407,
+      "calibrated_utterance_accuracy": 0.9822222222222222,
+      "calibrated_genuine_frame_fpr": 0.0922161117618641,
+      "thresholds": {
+        "utterance_eer": 0.9906237721443176,
+        "partial_frame_max_f1": 0.4873531460762024
+      }
+    },
+    "xlsr_only_control": {
+      "best_epoch": 5,
+      "utterance_auc": 0.9978530864197531,
+      "utterance_eer": 0.02444444444444447,
+      "utterance_accuracy_0_5": 0.9777777777777777,
+      "utterance_f1_0_5": 0.9832775919732442,
+      "all_frame_f1_0_5": 0.9197464858818011,
+      "partial_frame_f1_0_5": 0.694629452791645,
+      "partial_frame_ap": 0.7931337982425511,
+      "calibrated_partial_frame_f1": 0.7624465470869372,
+      "calibrated_utterance_accuracy": 0.9755555555555555,
+      "calibrated_genuine_frame_fpr": 0.16163050024155068,
+      "thresholds": {
+        "utterance_eer": 0.754553496837616,
+        "partial_frame_max_f1": 0.07892588526010513
+      }
+    }
+  },
+  "ssl_control_checkpoint_sha256": "99f92496cee3c275c2d5e7e3daa321361c47bbb4be6c240c4e33f43c22517c65",
+  "next": "Send this report to review before a separately versioned test evaluation and repeated-seed experiments."
+}
